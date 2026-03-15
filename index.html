@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunara Florence | L’ART DE LA PRÉSENCE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@100;200;300;400;500&display=swap');
+
+        :root {
+            --white: #FFFFFF;
+            --coffee: #2C1E16;
+            --nude: #D4C3B5;
+            --nude-deep: #8C7462;
+            --nude-cafe: rgba(212, 195, 181, 0.2);
+            --line: rgba(44, 30, 22, 0.08);
+            --bg-porcelain: #FCFAF9;
+            --silver-metal: linear-gradient(90deg, #8C8C8C 0%, #FFFFFF 50%, #8C8C8C 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--white);
+            color: var(--coffee);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        /* --- MOMENTO 1: ABERTURA BRUTAL & EXCLUSIVA --- */
+        #opening-view {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--white);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 1.8s cubic-bezier(0.86, 0, 0.07, 1), opacity 1.5s ease;
+        }
+
+        .intro-sequence {
+            text-align: center;
+            max-width: 900px;
+            padding: 0 40px;
+        }
+
+        .intro-brand {
+            font-size: 0.85rem;
+            letter-spacing: 0.8rem;
+            text-transform: uppercase;
+            color: var(--coffee);
+            margin-bottom: 15px;
+            opacity: 0;
+            animation: fadeInOut 3.5s forwards;
+        }
+
+        .intro-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-style: italic;
+            color: var(--nude-deep);
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInOut 3.5s forwards 0.5s;
+        }
+
+        .intro-main {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.4rem, 5vw, 2.4rem);
+            letter-spacing: 0.8rem;
+            text-transform: uppercase;
+            color: var(--coffee);
+            opacity: 0;
+            filter: blur(10px);
+            animation: revealTitle 4.5s forwards 1.8s;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(10px); }
+            30% { opacity: 1; transform: translateY(0); }
+            70% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-10px); }
+        }
+
+        @keyframes revealTitle {
+            0% { opacity: 0; filter: blur(10px); transform: scale(1.05); }
+            100% { opacity: 1; filter: blur(0); transform: scale(1); }
+        }
+
+        .enter-trigger {
+            margin-top: 80px;
+            opacity: 0;
+            cursor: pointer;
+            border: 1px solid var(--coffee);
+            background: var(--coffee);
+            color: var(--white);
+            padding: 22px 100px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.6rem;
+            text-transform: uppercase;
+            transition: 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+            animation: btnAppear 1s forwards 4.5s;
+            width: fit-content;
+        }
+
+        .enter-trigger:hover {
+            background: transparent;
+            color: var(--coffee);
+            letter-spacing: 0.7rem;
+        }
+
+        @keyframes btnAppear { from { opacity: 0; } to { opacity: 1; } }
+
+        /* --- MOMENTO 2: ATELIÊ EDITORIAL --- */
+        #atelier-view {
+            opacity: 0;
+            display: none;
+            transition: opacity 2s ease;
+        }
+
+        .stage-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            background-color: var(--white);
+        }
+
+        .light-sweep {
+            position: absolute;
+            top: 0; right: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 80% 20%, rgba(212, 195, 181, 0.12) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        /* Molduras Fixas */
+        .frame-top { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 110px; z-index: 500; 
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); 
+            border-bottom: 0.5px solid var(--line); 
+        }
+        .frame-bottom { 
+            position: fixed; bottom: 0; left: 0; width: 100%; height: 70px; z-index: 500; 
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); 
+            border-top: 0.5px solid var(--line); 
+        }
+
+        .brand-header {
+            position: fixed;
+            top: 45px; left: 60px; right: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 600;
+            pointer-events: none;
+        }
+
+        .logo { font-size: 0.85rem; letter-spacing: 0.8rem; text-transform: uppercase; font-weight: 400; color: var(--coffee); }
+        .arch-tag { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.1rem; color: var(--nude); }
+
+        /* Conteúdo Editorial */
+        .editorial-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 180px 0 100px;
+        }
+
+        section {
+            padding: 80px 10%;
+            position: relative;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 40px;
+        }
+
+        h1, h2, .convite-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+            font-style: italic;
+            font-weight: 300;
+            color: var(--coffee);
+            line-height: 1.15;
+            margin: 0;
+            letter-spacing: -0.01em;
+        }
+
+        h1 {
+            grid-column: 1 / 13;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.6rem;
+            font-style: normal;
+            background: linear-gradient(90deg, var(--coffee) 20%, #AAA 45%, #FFF 50%, #AAA 55%, var(--coffee) 80%);
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: silverLux 12s infinite linear;
+        }
+
+        @keyframes silverLux { to { background-position: 200% center; } }
+
+        h2 { grid-column: 1 / 10; margin-bottom: 35px; }
+
+        .text-editorial {
+            grid-column: 6 / 13;
+            font-size: 0.82rem;
+            line-height: 2;
+            font-weight: 300;
+            text-align: justify;
+            color: var(--coffee);
+        }
+
+        .text-editorial b, .text-editorial strong {
+            font-weight: 500;
+        }
+
+        .text-editorial i, .text-editorial em {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--nude-deep);
+        }
+
+        .drop-cap::first-letter {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            float: left;
+            line-height: 0.75;
+            padding-right: 15px;
+            color: var(--nude);
+        }
+
+        /* --- Shimmer Destaques --- */
+        .shimmer-section {
+            grid-column: 1 / 13;
+            padding: 80px 0;
+            margin: 40px 0;
+            border-top: 0.5px solid var(--line);
+            border-bottom: 0.5px solid var(--line);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 160px;
+        }
+
+        .quote-slide {
+            opacity: 0;
+            transition: 2s ease;
+            position: absolute;
+            width: 100%;
+            left: 0;
+        }
+        .quote-slide.active { opacity: 1; position: relative; }
+
+        .silver-inter {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+            font-style: italic;
+            color: var(--coffee);
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        /* --- Botões Editorial Premium --- */
+        .btn-editorial {
+            display: inline-block;
+            background: var(--coffee);
+            color: var(--white);
+            padding: 22px 85px;
+            text-transform: uppercase;
+            letter-spacing: 0.5rem;
+            font-size: 0.65rem;
+            text-decoration: none;
+            border: 1px solid var(--coffee);
+            transition: 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+            margin-top: 40px;
+            cursor: pointer;
+        }
+
+        .btn-editorial:hover {
+            background: transparent;
+            color: var(--coffee);
+            letter-spacing: 0.6rem;
+        }
+
+        /* --- Rodapé Editorial --- */
+        .atelier-footer {
+            background: var(--bg-porcelain);
+            padding: 120px 10% 60px;
+            text-align: center;
+            border-top: 0.5px solid var(--line);
+        }
+
+        .footer-credits {
+            margin-top: 80px;
+            font-size: 0.65rem;
+            letter-spacing: 0.5rem;
+            opacity: 0.4;
+            text-transform: uppercase;
+        }
+
+        /* --- Modal Manifesto (Glossmorphism Nude) --- */
+        .modal-glass {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            backdrop-filter: blur(60px);
+            background: var(--nude-cafe); 
+        }
+        .modal-glass.active { display: flex; }
+
+        .folio-card {
+            background: var(--white);
+            width: 100%;
+            max-width: 1100px;
+            height: 80vh;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 50px 100px rgba(44, 30, 22, 0.1);
+        }
+
+        .folio-nav {
+            width: 280px;
+            background: var(--bg-porcelain);
+            border-right: 0.5px solid var(--line);
+            padding: 100px 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .nav-link {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.35rem;
+            cursor: pointer;
+            transition: 0.5s;
+            color: var(--coffee);
+            opacity: 0.4;
+            padding-bottom: 8px;
+            border-bottom: 1px solid transparent;
+        }
+        .nav-link.active { opacity: 1; border-bottom-color: var(--coffee); }
+
+        .folio-view { flex: 1; padding: 100px 120px; overflow-y: auto; text-align: left; }
+
+        .pane { display: none; animation: paneReveal 1.2s ease forwards; }
+        .pane.active { display: block; }
+
+        @keyframes paneReveal { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+
+        .pane h3 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; font-style: italic; margin-bottom: 35px; color: var(--coffee); }
+        .pane p { line-height: 2.1; font-weight: 300; font-size: 1rem; color: var(--coffee); margin-bottom: 25px; }
+
+        .pane-list { list-style: none; padding: 0; margin-top: 40px; }
+        .pane-list li { 
+            padding: 18px 0; border-bottom: 0.5px solid var(--line); 
+            display: flex; align-items: baseline; font-size: 0.95rem; 
+        }
+        .pane-list li span { color: var(--nude-deep); margin-right: 20px; font-family: 'Cormorant Garamond', serif; font-style: italic; }
+
+        .close-btn { position: absolute; top: 40px; right: 50px; font-size: 0.7rem; letter-spacing: 0.5rem; text-transform: uppercase; cursor: pointer; opacity: 0.5; color: var(--coffee); }
+
+        .sep { width: 0.5px; height: 80px; background: var(--line); margin: 30px auto; }
+
+        /* --- Mobile --- */
+        @media (max-width: 900px) {
+            section { padding: 60px 8%; }
+            .grid { display: flex; flex-direction: column; gap: 25px; }
+            .text-editorial { font-size: 1.05rem; }
+            .brand-header { padding: 0 30px; }
+            .logo { font-size: 0.65rem; letter-spacing: 0.4rem; }
+            .folio-card { flex-direction: column; height: 95vh; }
+            .folio-nav { width: 100%; flex-direction: row; height: auto; padding: 25px; overflow-x: auto; border-right: none; border-bottom: 0.5px solid var(--line); }
+            .nav-link { white-space: nowrap; padding: 10px; }
+            .folio-view { padding: 40px 30px; }
+            .btn-editorial { width: 100%; padding: 18px 0; }
+            .enter-trigger { width: 100%; padding: 20px 0; font-size: 0.7rem; letter-spacing: 0.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MOMENTO 1: ABERTURA CINEMATOGRÁFICA -->
+    <div id="opening-view">
+        <div class="intro-sequence">
+            <div class="intro-brand">Lunara Florence</div>
+            <div class="intro-subtitle">Brand Architect apresenta</div>
+            <div class="intro-main">L’ART DE LA PRÉSENCE</div>
+        </div>
+        <button class="enter-trigger" onclick="revealAtelier()">Entrar no Ateliê Editorial</button>
+    </div>
+
+    <!-- MOMENTO 2: ATELIÊ EDITORIAL -->
+    <div id="atelier-view">
+        <div class="stage-bg">
+            <div class="light-sweep"></div>
+        </div>
+
+        <div class="frame-top"></div>
+        <div class="frame-bottom"></div>
+        
+        <header class="brand-header">
+            <div class="logo">Lunara Florence</div>
+            <div class="arch-tag">Brand Architect</div>
+        </header>
+
+        <!-- Modal Manifesto Intelectual -->
+        <div id="manifesto-modal" class="modal-glass">
+            <div class="folio-card">
+                <div class="close-btn" onclick="toggleManifesto()">Fechar [x]</div>
+                <nav class="folio-nav">
+                    <div class="nav-link active" onclick="showPane(0)">Intenção</div>
+                    <div class="nav-link" onclick="showPane(1)">Protocolo</div>
+                    <div class="nav-link" onclick="showPane(2)">Gratidão</div>
+                </nav>
+                <div class="folio-view">
+                    <div class="pane active">
+                        <h3>Horizonte da Partilha</h3>
+                        <p>Este manifesto revela a faceta comercial, estratégica e humana que sustenta o meu ateliê intelectual — o lugar onde estética encontra pensamento, onde branding encontra verdade, onde marcas encontram raiz.</p>
+                        <ul class="pane-list">
+                            <li><span>01.</span> Identidade estratégica abrangente</li>
+                            <li><span>02.</span> A razão pela qual faço o que faço</li>
+                            <li><span>03.</span> O rigor do método intelectual</li>
+                            <li><span>04.</span> O que realmente vendo e entrego</li>
+                            <li><span>05.</span> Contributo para o crescimento de marcas</li>
+                        </ul>
+                    </div>
+                    <div class="pane">
+                        <h3>O Rigor da Validação</h3>
+                        <p>No meu ateliê, o intelecto é o valor soberano. O cliente só assume o compromisso após validar a demonstração técnica e sensorial através do seu próprio olhar.</p>
+                        <p>A demonstração permanece activa por <b>24 horas</b>. Valorizo a clareza da intenção e o plantio invisível que garante uma colheita extraordinária.</p>
+                    </div>
+                    <div class="pane">
+                        <h3>A Ti, Co-autor</h3>
+                        <p>Obrigada por não teres esperado “mais” ou “melhor” para ficares. A tua presença é o que permite que esta semente germine num ecossistema obsesscado pelo ruído.</p>
+                        <p>O meu compromisso é entregar-te sempre mais <i>identidade</i>, mais <i>estratégia</i> e mais <i>verdade absoluta</i>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="editorial-wrapper">
+            
+            <!-- CAPA EDITORIAL -->
+            <section>
+                <div class="grid" style="text-align: center;">
+                    <h1>L’ART DE LA PRÉSENCE</h1>
+                    <div class="sep"></div>
+                    <p style="grid-column: 1/13; font-size: 0.75rem; letter-spacing: 0.7rem; opacity: 0.5; text-transform: uppercase;">Ateliê Intelectual Premium</p>
+                </div>
+            </section>
+
+            <!-- NARRATIVA PRINCIPAL -->
+            <section>
+                <div class="grid">
+                    <h2><b>A relação antes da conversão.</b> <br><i>A essência antes do ruído.</i> <br>A verdade antes da pressa.</h2>
+                    <div class="text-editorial drop-cap">
+                        A página existe há quase quinze dias, e tudo o que eu menos queria era aparecer aqui a fazer um <b>“pedido de casamento”</b> no primeiro encontro. O meu trabalho nunca foi sobre pressa. <i>Sempre foi sobre presença.</i>
+                        <br><br>
+                        Quis que conhecesses a Lunara primeiro pelo <b>olhar artístico</b> — pela estética, pela sensibilidade visual, pela forma como construo presença através do detalhe. Porque antes de qualquer estratégia, existe <strong>intenção</strong>. Antes de qualquer venda, existe <strong>relação</strong>.
+                        <br><br>
+                        A metáfora do <b>"pedido de casamento"</b> prematuro não é sobre romance; é sobre a <i>pressa estéril</i>. É sobre marcas que anseiam por resultados antes de sedimentarem a sua presença. <b>Eu não caminho dessa forma.</b>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUOTES DE INTERMÉDIO -->
+            <section>
+                <div class="grid">
+                    <div class="shimmer-section">
+                        <div class="quote-slide active"><div class="silver-inter">"Onde estética encontra pensamento, branding encontra verdade, marcas encontram raiz."</div></div>
+                        <div class="quote-slide"><div class="silver-inter">"A jornada do cliente é consequência directa da jornada da marca."</div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- IDENTIDADE VERBAL -->
+            <section>
+                <div class="grid">
+                    <h2>Mas a minha identidade <br>não vive só no visual.</h2>
+                    <div class="text-editorial">
+                        Eu também existo na <b>palavra</b>. Na narrativa. Na forma como penso, estruturo e traduzo conceitos em linguagem. E é essa parte de mim que agora te convido a conhecer.
+                        <br><br>
+                        Chegou o momento de te mostrar a faceta comercial, estratégica e humana que sustenta o meu ateliê intelectual.
+                        <br><br>
+                        <button class="btn-editorial" onclick="toggleManifesto()">Aceder ao Manifesto</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FILOSOFIA DE GOVERNO -->
+            <section>
+                <div class="grid" style="text-align: center;">
+                    <h2 class="convite-title" style="grid-column: 1/13;">"Marcas que governam não pedem casamento no primeiro encontro."</h2>
+                    <div class="text-editorial" style="grid-column: 3 / 11; text-align: center;">
+                        Eu escolho caminhar com calma, com <b>coerência</b> e com <b>consciência</b>. Marcas que governam constroem relações que ninguém consegue quebrar. A jornada está só a começar.
+                    </div>
+                </div>
+            </section>
+
+            <!-- O CONVITE FINAL -->
+            <section class="atelier-footer">
+                <div class="grid" style="text-align: center;">
+                    <div style="grid-column: 1 / 13;">
+                        <h2 class="convite-title">O Convite Final</h2>
+                        <div class="text-editorial" style="width: 100%; text-align: center; margin-top: 30px;">
+                            A jornada está só a começar — e fico feliz que a estejas a viver comigo. Por agora… <b>relaxa</b>. Aqui ninguém te pede nada no primeiro encontro. 
+                        </div>
+                        <span style="font-family: 'Cormorant Garamond'; font-size: clamp(2.2rem, 4.5vw, 2.8rem); font-style: italic; color: var(--coffee); display: block; margin: 60px 0;">
+                            Só te convido a ficar.
+                        </span>
+                        <a href="#" class="btn-editorial" style="background: transparent; color: var(--coffee);">Mergulhar na Essência</a>
+                    </div>
+                </div>
+                <div class="footer-credits">LUNARA FLORENCE © 2026 | BRAND ARCHITECT</div>
+            </section>
+
+        </div>
+    </div>
+
+    <script>
+        // Transição Cinematic entre Momentos
+        function revealAtelier() {
+            const gate = document.getElementById('opening-view');
+            const atelier = document.getElementById('atelier-view');
+            
+            gate.style.opacity = '0';
+            gate.style.transform = 'translateY(-30px) scale(1.05)';
+            
+            setTimeout(() => {
+                gate.style.display = 'none';
+                atelier.style.display = 'block';
+                window.scrollTo(0, 0);
+                setTimeout(() => {
+                    atelier.style.opacity = '1';
+                }, 100);
+            }, 1500);
+        }
+
+        // Manifesto Logic
+        const modal = document.getElementById('manifesto-modal');
+        const panes = document.querySelectorAll('.pane');
+        const navItems = document.querySelectorAll('.nav-link');
+
+        function toggleManifesto() { 
+            modal.classList.toggle('active'); 
+        }
+
+        function showPane(index) {
+            navItems.forEach(i => i.classList.remove('active'));
+            panes.forEach(p => p.classList.remove('active'));
+            navItems[index].classList.add('active');
+            panes[index].classList.add('active');
+        }
+
+        // Quote Rotation
+        const slides = document.querySelectorAll('.quote-slide');
+        let current = 0;
+        function rotate() {
+            slides[current].classList.remove('active');
+            current = (current + 1) % slides.length;
+            slides[current].classList.add('active');
+        }
+        setInterval(rotate, 8000);
+    </script>
+</body>
+</html>
+
